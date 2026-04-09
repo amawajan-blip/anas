@@ -30,7 +30,8 @@ jobs:
       - name: Build React
         run: |
           cd real-estate-accountant/react-app
-          CI=false npm run build
+          $env:CI="false"
+          npm run build
 
       - name: Build Electron EXE
         run: |
