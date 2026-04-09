@@ -1,0 +1,44 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install root dependencies
+        run: |
+          cd real-estate-accountant
+          npm install
+
+      - name: Install React dependencies
+        run: |
+          cd real-estate-accountant/react-app
+          npm install
+
+      - name: Build React
+        run: |
+          cd real-estate-accountant/react-app
+          npm run build
+
+      - name: Build Electron EXE
+        run: |
+          cd real-estate-accountant
+          npm run build
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: real-estate-accountant/dist/
